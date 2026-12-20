@@ -1,6 +1,6 @@
 # Sprint Planning | Patient Flow Management System
 
-> **Conceptual portfolio artifact:** This is a proposed Agile/Scrum sprint plan for KP Clinic
+> **Portfolio artifact:** This is a proposed Agile/Scrum sprint plan for KP Clinic
 
 ## Purpose
 
