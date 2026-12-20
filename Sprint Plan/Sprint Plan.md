@@ -167,5 +167,3 @@ This is a **planning simulation**, not a shipped project. The story identifiers 
 - `../case-studies/case-study-1/backlog.md` — epic overview
 - `../case-studies/case-study-1/user-stories.md` — portfolio user stories
 - `../case-studies/case-study-1/acceptance-criteria.md` — acceptance criteria examples
-
-_Paths are relative to the `Sprint Plan/` folder and assume the existing project directories match these names._

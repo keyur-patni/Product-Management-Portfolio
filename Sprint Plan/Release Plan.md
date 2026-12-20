@@ -93,5 +93,3 @@ This roadmap and release plan are **conceptual artifacts**, not evidence that a 
 - `case-studies/case-study-1/backlog.md` — epic/features overview
 - `case-studies/case-study-1/kpis.md` — metrics worth validating
 - `Sprint Plan/Diagrams/delivery-workflow.png` — conceptual planning and release gates illustration
-
-> The paths above are illustrative from the repository root; adjust capitalization and spacing to match your actual folders.
