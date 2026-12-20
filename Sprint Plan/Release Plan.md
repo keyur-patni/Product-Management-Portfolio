@@ -1,6 +1,6 @@
 # Release Plan | Patient Flow Management System
 
-> **Portfolio planning exercise:** KP Clinic is a fictional clinic and this document describes a **proposed**, not completed, release strategy. Dates, team capacity, feature scope, and success criteria are assumptions for discussion. No clinical deployment or pilot results are claimed.
+> **Portfolio planning exercise:** This document describes a **proposed** release strategy. Dates, team capacity, feature scope, and success criteria are assumptions for discussion.
 
 ## 1. Purpose and release approach
 

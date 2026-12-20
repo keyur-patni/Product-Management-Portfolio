@@ -1,6 +1,6 @@
 # Sprint Planning | Patient Flow Management System
 
-> **Conceptual portfolio artifact:** This is a proposed Agile/Scrum sprint plan for a fictional healthcare clinic product. It is not evidence of completed engineering work, a real Scrum Team commitment, or a released healthcare system. All story IDs, capacity assumptions, and timelines are illustrative.
+> **Conceptual portfolio artifact:** This is a proposed Agile/Scrum sprint plan for KP Clinic
 
 ## Purpose
 
