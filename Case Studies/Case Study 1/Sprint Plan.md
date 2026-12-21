@@ -1,201 +1,163 @@
-# Sprint Plan 🚀
+# Sprint Plan | Patient Flow Management System
 
-The delivery plan is organized into four 2‑week sprints. Each sprint builds on the previous one, delivering incremental value while reducing operational risk. The structure mirrors real Agile delivery: clear goals, scoped stories, dependencies, risks, and measurable outcomes.
+> **Portfolio case study:** This is a proposed sprint plan for KP Clinic
 
-## Sprint 1 — MVP Foundation (Weeks 1–2)
+## Overview
 
-\*\*Goal: Establish the core patient flow visibility: check‑in → status → triage readiness.
+The first release focuses on a simple, reliable patient journey: **digital check-in → patient status visibility → triage → provider handoff**. Rather than attempting to deliver every feature in the product backlog at once, the team would validate these core workflows with clinic staff before expanding into lab coordination, billing, follow-up scheduling, or advanced analytics.
 
-### Scope
+The MVP is planned over **four illustrative two-week sprints (eight weeks)**. Each sprint should produce a usable, tested increment where possible. A pilot would only proceed after appropriate clinical, privacy, security, and operational reviews.
 
-- Digital check‑in
+## MVP Scope and Priorities
 
-- Identity verification
+**Included in the proposed MVP**
 
-- Patient status timeline (basic)
+- Digital check-in with appointment matching and a staff-assisted fallback
+- Basic patient status timeline and timestamps
+- Front-desk and nurse views of checked-in/triage-ready patients
+- Triage status updates and provider-ready queue
+- Basic role-based access permissions, error handling, and auditability
+- End-to-end validation, accessibility checks, and pilot readiness
 
-- Triage readiness indicator
+**Deferred to later releases**
 
-- Front desk dashboard (basic)
+- Predictive wait-time estimates and automated delay notifications
+- Lab order/result integration
+- Billing and payment processing
+- Follow-up appointment scheduling
+- Full operational analytics and configurable rules
 
-### User Stories Delivered
+The seven Figma wireframes illustrate the broader product vision; **not every illustrated screen is part of the MVP**.
 
-- Patient digital check‑in
+## Four-Sprint Summary
 
-- Front desk sees new check‑ins
+| Sprint        | Primary Goal                   | Proposed Scope                                                                         | Validation Focus                                 |
+| ------------- | ------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 1 (Weeks 1–2) | Enable digital check-in        | Appointment lookup, check-in confirmation, front-desk visibility, assisted fallback    | Valid, invalid, duplicate, and assisted check-in |
+| 2 (Weeks 3–4) | Make patient progress visible  | Status timeline, timestamps, triage-ready worklist, essential access controls          | Status accuracy and authorized access            |
+| 3 (Weeks 5–6) | Coordinate clinical handoffs   | Nurse triage updates, provider-ready dashboard, status correction and failure handling | End-to-end front-desk → nurse → provider flow    |
+| 4 (Weeks 7–8) | Prepare a safe pilot candidate | Regression fixes, accessibility, audit/monitoring, staff guidance, UAT                 | Release-readiness evidence and go/no-go review   |
 
-- Patient sees “Checked In” + next step
+## Sprint 1: Digital Check-In Foundation
 
-- Nurse sees “Ready for Triage”
+**Sprint Goal:** Patients with eligible appointments can check in without relying exclusively on the front desk, and staff can confirm who has arrived.
 
-### Dependencies
+**Candidate user stories**
 
-- Intake data model
+- **PFM-01:** As a patient, I want to check in digitally so that I can avoid waiting in a front-desk line.
+- **PFM-02:** As a patient, I want my check-in matched to the correct appointment so that my visit status is accurate.
+- **PFM-03:** As front-desk staff, I want to see completed check-ins so that I can prepare the next step.
+- **PFM-04:** As front-desk staff, I want to assist patients who cannot check in digitally so that the system does not become a barrier to care.
 
-- Basic role permissions
+**Acceptance examples**
 
-- Patient status API
+- Valid appointment details produce a clear success confirmation and a single check-in record.
+- Invalid or unmatched details show actionable guidance without modifying another patient's record.
+- Authorized front-desk staff can see new check-ins.
+- A staff-assisted fallback is available if digital check-in cannot be completed.
 
-### Risks & Mitigations
+**Dependencies and risks:** Appointment data source, identity-matching rules, accessible form design, and privacy review. Use synthetic records in demonstrations.
 
-- Risk: Patients struggle with digital check‑in
-  Mitigation: Add fallback manual check‑in
+**Sprint Review demonstration:** Complete a successful check-in, handle an invalid appointment, and show staff-assisted check-in.
 
-- Risk: Status updates lag
-  Mitigation: Use lightweight polling (5s refresh)
+## Sprint 2: Patient Status and Triage Visibility
 
-### Outcome
+**Sprint Goal:** Patients and authorized clinic staff can see reliable visit-stage information, and nurses can identify patients ready for triage.
 
-- Clinic can track patients from check‑in to triage
+**Candidate user stories**
 
-- Staff coordination improves immediately
+- **PFM-05:** As a patient, I want to see my current visit stage so that I know what happens next.
+- **PFM-06:** As a nurse, I want to see patients ready for triage so that I can organize the next handoff.
+- **PFM-07:** As front-desk staff, I want status timestamps so that I can identify delays and missing updates.
+- **PFM-08:** As a clinic manager, I want staff access limited by role so that sensitive information is shared appropriately.
 
-- Foundation for all future workflows is established
+**Acceptance examples**
 
-## Sprint 2 — Workflow Expansion (Weeks 3–4)
+- Status transitions and timestamps appear consistently in authorized views.
+- Unauthorized roles cannot access restricted patient information.
+- Failed status updates report an error and do not silently change the record.
+- Patient-facing views avoid exposing unnecessary clinical information.
 
-\*\*Goal: Improve staff coordination and reduce bottlenecks between triage and provider.
+**Dependencies and risks:** Agreed visit-stage definitions, event logging, role permissions, and confidentiality requirements.
 
-### Scope
+**Sprint Review demonstration:** Move a synthetic visit from checked in to ready for triage; test denied access and a failed status update.
 
-- Digital intake forms
+## Sprint 3: Triage-to-Provider Handoff
 
-- Room availability alerts
+**Sprint Goal:** Nursing staff can complete the triage handoff and notify the assigned provider through a shared workflow.
 
-- Provider ready‑to‑see dashboard
+**Candidate user stories**
 
-- Visit status updates
+- **PFM-09:** As a nurse, I want to update triage progress so that the care team knows when a patient is ready.
+- **PFM-10:** As a provider, I want to view patients ready for consultation so that I can plan my next visit.
+- **PFM-11:** As a provider, I want to update visit status so that staff can coordinate the next step.
+- **PFM-12:** As authorized staff, I want to correct an incorrect status with an audit record so that mistakes can be resolved safely.
 
-- Wait‑time notifications
+**Acceptance examples**
 
-### User Stories Delivered
+- A provider sees only appropriately assigned, ready-for-provider patients.
+- Triage completion updates the correct authorized views.
+- Invalid and unauthorized status transitions are rejected with clear feedback.
+- Staff retain a manual clinical escalation process; the system does not make independent triage decisions.
 
-- Patients complete intake forms
+**Dependencies and risks:** Clinic-approved handoff process, provider assignment, rooming workflow, and clinical escalation rules.
 
-- Nurses receive rooming alerts
+**Sprint Review demonstration:** Show the full check-in-to-provider-ready workflow and recovery from an incorrect status.
 
-- Providers see ready‑to‑see patients
+## Sprint 4: Quality and Pilot Readiness
 
-- Patients receive wait‑time updates
+**Sprint Goal:** Confirm that the core patient-flow increment is understandable, secure, accessible, supportable, and ready for a formal pilot decision.
 
-### Dependencies
+**Candidate work**
 
-- Triage workflow from Sprint 1
+- Complete end-to-end functional and regression checks.
+- Validate accessibility of patient check-in and status screens.
+- Verify role-based permissions and audit logging.
+- Address critical workflow defects and document manual fallbacks.
+- Conduct clinic-staff UAT using approved test data.
+- Prepare training, monitoring, incident response, and rollback arrangements.
 
-- Notification service
+**Acceptance examples**
 
-- Provider schedule data
+- Critical patient-flow test scenarios pass without unresolved release-blocking defects.
+- Required security, privacy, and permissions reviews are complete.
+- Staff can demonstrate safe handling of common success and failure scenarios.
+- Authorized stakeholders review pilot-readiness evidence and record a go/no-go decision.
 
-### Risks & Mitigations
+**Dependencies and risks:** UAT availability, privacy/security approval, defect resolution time, and operational support capability.
 
-- Risk: Intake forms become too long
-  Mitigation: Use progressive disclosure
+**Sprint Review demonstration:** Present representative tested workflows, outstanding risks, and pilot-readiness evidence. Sprint completion **does not automatically authorize a production release**.
 
-- Risk: Provider dashboard becomes cluttered
-  Mitigation: Prioritize essential fields only
+## Key Delivery Risks and Mitigations
 
-### Outcome
+| Risk                                                     | Mitigation                                                                                                |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Delays from appointment data or integration dependencies | Start with an approved test feed or synthetic appointments; validate integration feasibility early        |
+| Patients struggle with digital check-in                  | Provide accessible forms, clear errors, and staff-assisted fallback                                       |
+| Patient status becomes stale or incorrect                | Validate timestamps, status transitions, and correction/retry flow                                        |
+| Unauthorized exposure of patient information             | Apply least-privilege access and test permission boundaries before pilot                                  |
+| Clinic workflows vary                                    | Review proposed handoffs with front-desk, nursing, and provider stakeholders                              |
+| Four-sprint scope exceeds real capacity                  | Re-estimate with Developers, split stories, and defer low-value functionality instead of reducing quality |
 
-- Staff handoffs become smoother
+## Definition of Done and Pilot Decision
 
-- Providers move between visits faster
+A backlog item is Done only when the Scrum Team's agreed quality and acceptance expectations are met, including applicable testing, access controls, and documentation. An integrated, usable increment should be available for review at the end of each sprint.
 
-- Patients feel more informed during delays
+**Pilot release is a separate decision.** It requires acceptable UAT results, no unresolved critical blockers, relevant privacy/security and clinical workflow approvals, training/support readiness, and a documented fallback or rollback plan.
 
-## Sprint 3 — Clinical Coordination & Labs (Weeks 5–6)
+## How Sprint Feedback Shapes the Backlog
 
-\*\*Goal: Connect providers and lab technicians to reduce turnaround time.
+At each Sprint Review, clinic stakeholders inspect the increment and share usability or workflow concerns. The Product Owner uses this feedback to adjust Product Backlog ordering. The Developers plan the next Sprint based on capacity, technical dependencies, and what they learned. Detailed candidate story breakdowns and release gates are documented in the portfolio's Sprint Planning and Release Plan artifacts.
 
-### Scope
+## Related Documents
 
-- Lab order creation
+- [Product Backlog](backlog.md)
+- [User Stories](user-stories.md)
+- [Acceptance Criteria](acceptance-criteria.md)
+- [Prioritization](prioritization.md)
+- [Roadmap](roadmap.md)
+- [Delivery Plan](delivery.md)
+- [Detailed Sprint Planning](../../Sprint%20Plan/Sprint%20Planning.md)
+- [Release Plan](../../Sprint%20Plan/Release%20Plan.md)
 
-- Lab status tracking
-
-- Result notifications
-
-- Follow‑up workflow integration
-
-### User Stories Delivered
-
-- Providers create lab orders
-
-- Lab technicians update status
-
-- Providers receive result alerts
-
-- Patients move smoothly into follow‑up
-
-### Dependencies
-
-- Provider workflow from Sprint 2
-
-- Lab data model
-
-- Notification service (enhanced)
-
-### Risks & Mitigations
-
-- Risk: Lab workflows vary by clinic
-  Mitigation: Build flexible status states
-
-- Risk: Result notifications overwhelm providers
-  Mitigation: Batch notifications for non‑urgent results
-
-### Outcome
-
-- Lab coordination becomes predictable
-
-- Providers reduce idle time waiting for results
-
-- Patients experience fewer delays
-
-## Sprint 4 — Analytics & Admin (Weeks 7–8)
-
-\*\*Goal: Add intelligence, configurability, and operational insights.
-
-### Scope
-
-- Operational analytics dashboard
-
-- Predictive wait‑time modeling
-
-- Peak‑hour analysis
-
-- Role‑based access control
-
-- Custom triage rules
-
-### User Stories Delivered
-
-- Managers view wait‑time analytics
-
-- Predictive wait‑time estimates improve accuracy
-
-- Staff access is restricted by role
-
-- Clinics customize triage rules
-
-### Dependencies
-
-- All previous sprints
-
-- Historical data storage
-
-- Admin configuration panel
-
-### Risks & Mitigations
-
-- Risk: Predictive model accuracy varies
-  Mitigation: Start with simple heuristics
-
-- Risk: Admin panel becomes too complex
-  Mitigation: Release minimal version first
-
-## Outcome
-
-- Clinics gain actionable insights
-
-- System becomes configurable and scalable
-
-- Full patient flow lifecycle is supported end‑to‑end
+_Story IDs PFM-01 through PFM-12 are proposed traceability labels for this exercise. Align them with the full backlog before presenting these as formal identifiers. The release and sprint files should also be revised together if scope or timing changes._
