@@ -1,76 +1,294 @@
-🌟 Product Management Portfolio - Keyur Patni
+<div align="center">
 
-👋 Hi, I’m Keyur - Product Owner & Business Analyst
-I build products that solve real operational problems, reduce friction, and create meaningful user experiences.
-This portfolio showcases my end‑to‑end product thinking — from discovery to delivery — through real‑world case studies, artifacts, and execution plans.
+# 🚀 Product Management Portfolio
 
-🎨 What You’ll Find Here
+### Keyur Patni
 
-This portfolio is designed to be visual, structured, and easy to explore.
-You’ll find:
+**Business Analysis | Product Ownership | Product Management**
 
-📘 Case Studies — full product narratives from problem → strategy → delivery
+Turning complex business challenges into practical,
+user-centered product solutions.
 
-🗂️ Artifacts — backlogs, user stories, acceptance criteria, wireframes
+---
 
-🚀 Execution Plans — sprints, delivery strategy, results
+### 📌 Explore My Work
 
-📊 Visuals — diagrams, wireframes, dashboards (added as PNGs)
+[🏥 Featured Case Study](#-featured-case-study) |
+[🧩 Product Artifacts](#-product-management-artifacts) |
+[🎨 Wireframes](#-product-wireframes) |
+[🛠️ Skills](#️-skills--tools)
 
-🧭 Clear Navigation — everything organized and easy to skim
+</div>
 
-📁 Portfolio Index
+---
 
-1️⃣ Case Study: Patient Flow Management System
-A full end‑to‑end product case study focused on reducing wait times, improving staff coordination, and increasing patient satisfaction in healthcare clinics.
+## 👋 Hello, I'm Keyur!
 
-Overview
+Welcome to my Product Management Portfolio!
 
-Problem Statement
+My background in Business Analysis, Quality Assurance,
+and enterprise application delivery has given me
+hands-on experience working with requirements,
+cross-functional teams, complex workflows, and
+software releases.
 
-Personas
+Through these experiences, I've developed a strong
+interest in Product Ownership and Product Management.
 
-KPIs
+I enjoy understanding business problems, identifying
+opportunities for improvement, and translating ideas
+into solutions that deliver meaningful value.
 
-Strategy
+This portfolio demonstrates how I approach product
+development, from understanding user needs and
+defining requirements to prioritizing features,
+planning releases, and measuring success.
 
-Backlog
+---
 
-User Stories
+## 🏥 Featured Case Study
 
-Acceptance Criteria
+# Patient Flow Management System
 
-Prioritization
+### Making Healthcare Visits More Organized and Efficient
 
-Roadmap
+**Project Type:** Conceptual Product Management Case Study
 
-Wireframes
+**Industry:** Healthcare Technology
 
-Sprint Plan
+**Focus:** Patient Experience, Workflow Optimization,
+and Operational Efficiency
 
-Delivery Plan
+### 💡 The Challenge
 
-Results
+A healthcare clinic visit involves multiple steps:
+check-in, triage, provider consultation, and
+potentially lab work, checkout, and follow-up care.
 
-🧩 Case Study Preview
+When communication between these stages is fragmented,
+patients may experience uncertainty and delays,
+while clinic staff spend valuable time coordinating
+handoffs and tracking patient progress.
 
-Patient Flow Management System
-A modern, streamlined solution designed to:
+### 🎯 The Product Vision
 
-Reduce patient wait times
+Design a unified patient flow management platform
+that helps clinics:
 
-Improve triage and provider coordination
+- ✅ Simplify patient check-in
+- ✅ Improve visibility into patient status
+- ✅ Coordinate handoffs between clinic staff
+- ✅ Reduce unnecessary administrative work
+- ✅ Support a more predictable patient experience
+- ✅ Identify opportunities for operational improvement
 
-Increase transparency through real‑time updates
+### 🚀 The MVP Approach
 
-Provide actionable analytics for clinic managers
+Rather than attempting to build the entire platform
+at once, the proposed MVP focuses on four core
+capabilities:
 
-This case study includes 40+ user stories, full acceptance criteria, 4 sprint plans, wireframes, and measurable results.
+1. Digital Patient Check-In
+2. Patient Status Tracking
+3. Nurse Triage Queue
+4. Provider-Ready Dashboard
 
-📬 Let’s Connect
+Essential privacy controls, accessibility,
+error handling, and staff-assisted workflows
+are included from the beginning.
 
-If you’d like to discuss this project or explore more of my work:
+Additional capabilities are planned for future releases.
 
-LinkedIn: www.linkedin.com/in/keyurpatni
+### 📂 Explore the Complete Case Study
 
-Email: patnikeyur@gmail.com
+| Section                                                                    | Description                          |
+| -------------------------------------------------------------------------- | ------------------------------------ |
+| 📖 [Overview](case-studies/case-study-1/overview.md)                       | Introduction to the product          |
+| 🔍 [Problem Statement](case-studies/case-study-1/problem.md)               | Understanding the business challenge |
+| 👥 [User Personas](case-studies/case-study-1/users-personas.md)            | Identifying user needs               |
+| 🎯 [Product Strategy](case-studies/case-study-1/strategy.md)               | Defining product direction           |
+| 📊 [KPIs](case-studies/case-study-1/kpis.md)                               | Measuring product success            |
+| 📋 [Product Backlog](case-studies/case-study-1/backlog.md)                 | Epics and feature requirements       |
+| ✍️ [User Stories](case-studies/case-study-1/user-stories.md)               | Detailed user requirements           |
+| ✅ [Acceptance Criteria](case-studies/case-study-1/acceptance-criteria.md) | Testable requirements                |
+| ⚖️ [Prioritization](case-studies/case-study-1/prioritization.md)           | MVP decisions and trade-offs         |
+| 🗺️ [Roadmap](case-studies/case-study-1/roadmap.md)                         | Product delivery phases              |
+| 🎨 [Wireframes](case-studies/case-study-1/wireframes.md)                   | User interface concepts              |
+| 🚀 [Sprint Plan](case-studies/case-study-1/sprint-plan.md)                 | Proposed Agile delivery              |
+| 🔄 [Delivery Plan](case-studies/case-study-1/delivery.md)                  | Cross-functional execution           |
+| 📈 [Expected Outcomes](case-studies/case-study-1/results.md)               | Success measurement approach         |
+
+---
+
+## 🎨 Product Wireframes
+
+### From Requirements to User Experience
+
+I created seven low-fidelity wireframes using Figma
+to explore the proposed patient journey and
+supporting clinic workflows.
+
+These designs focus on usability, clear navigation,
+and practical user needs.
+
+### 📱 Patient Experience
+
+**1. Digital Check-In**
+
+<img src="./wireframes/check-in.png" width="280"
+alt="Digital Check-In Wireframe">
+
+**2. Patient Status Timeline**
+
+<img src="./wireframes/status-timeline.png" width="280"
+alt="Patient Status Timeline Wireframe">
+
+**3. Checkout Summary**
+
+<img src="./wireframes/checkout-summary.png" width="280"
+alt="Checkout Summary Wireframe">
+
+**4. Follow-Up Scheduling**
+
+<img src="./wireframes/follow-up-scheduling.png" width="280"
+alt="Follow-Up Scheduling Wireframe">
+
+### 🏥 Clinic Staff Experience
+
+**5. Nurse Triage Dashboard**
+
+<img src="./wireframes/triage-dashboard.png" width="280"
+alt="Nurse Triage Dashboard Wireframe">
+
+**6. Provider Dashboard**
+
+<img src="./wireframes/provider-dashboard.png" width="280"
+alt="Provider Dashboard Wireframe">
+
+**7. Lab Orders & Results**
+
+<img src="./wireframes/lab-orders-results.png" width="280"
+alt="Lab Orders and Results Wireframe">
+
+**Note:** These wireframes represent both MVP
+functionality and future-release concepts.
+
+---
+
+## 🧩 Product Management Artifacts
+
+Beyond the featured case study, this repository
+includes reusable examples of essential
+Product Owner and Product Management practices.
+
+### 📋 Backlog Management
+
+- [Epics](backlog/epics.md)
+- [User Stories](backlog/user-stories.md)
+- [Acceptance Criteria](backlog/acceptance-criteria.md)
+- [Backlog Refinement Examples](backlog/refinement-examples.md)
+
+### ⚖️ Prioritization Frameworks
+
+- [RICE](prioritization/rice.md)
+- [MoSCoW](prioritization/moscow.md)
+- [Kano Model](prioritization/kano.md)
+- [WSJF](prioritization/wsjf.md)
+
+### 🗺️ Product Roadmapping
+
+- [Q3 Roadmap](roadmaps/q3-2026-roadmap.md)
+- [Q4 Roadmap](roadmaps/q4-2026-roadmap.md)
+- [Sample Roadmap](roadmaps/sample-roadmap.md)
+
+### 🚀 Agile Delivery & Release Planning
+
+- [Sprint Planning](Sprint%20Plan/Sprint%20Planning.md)
+- [Release Planning](Sprint%20Plan/Release%20Plan.md)
+
+---
+
+## 🛠️ Skills & Tools
+
+### Product Ownership & Business Analysis
+
+- Requirements Gathering and Analysis
+- User Stories and Acceptance Criteria
+- Product Backlog Management
+- Backlog Refinement
+- Agile and Scrum Fundamentals
+- Stakeholder Collaboration
+- Feature Prioritization
+- Sprint and Release Planning
+- Workflow Analysis
+- User Acceptance Testing
+
+### Product Management
+
+- Product Discovery
+- Problem Definition
+- User Personas
+- MVP Definition
+- Product Strategy
+- Roadmapping
+- KPI Definition
+- Outcome-Based Planning
+- Product Delivery Risk Management
+
+### Technical & Analytical Background
+
+- SQL
+- Data Analysis
+- Functional and Regression Testing
+- System Integration Testing
+- Defect Management
+- Test Automation Fundamentals
+
+### Tools
+
+- Figma
+- GitHub
+- VS Code
+- Jira
+- Microsoft Office
+
+---
+
+## 🌱 My Product Management Journey
+
+My professional experience has taught me that
+successful products require more than well-written
+requirements or technically correct implementations.
+
+They require a clear understanding of the problem,
+thoughtful prioritization, collaboration across
+teams, and a willingness to learn from feedback.
+
+I'm continuing to strengthen my Product Ownership
+and Product Management skills through practical
+case studies, Agile learning, and hands-on projects.
+
+My long-term interests include AI-enabled products,
+workflow automation, and data-driven product
+decision-making.
+
+---
+
+## 📬 Let's Connect
+
+I'm interested in opportunities where I can
+combine my analytical background, delivery
+experience, and product thinking to help teams
+build useful, reliable solutions.
+
+**Thank you for exploring my portfolio!**
+
+---
+
+<div align="center">
+
+### 💡 Understand the Problem. Prioritize the Value. Deliver with Purpose.
+
+**© Keyur Patni | Product Management Portfolio**
+
+</div>
