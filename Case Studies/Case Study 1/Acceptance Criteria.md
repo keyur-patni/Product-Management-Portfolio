@@ -1,188 +1,193 @@
-# Acceptance Criteria 🔍
+# Acceptance Criteria | Patient Flow Management System
 
-Acceptance criteria define the conditions a user story must meet to be considered complete. They make requirements testable, reduce ambiguity, and help align product, design, and engineering teams.
+> **Portfolio case study:** KP Clinic is fictional. These are proposed requirements for discussion, not features implemented or validated in a live clinic. R1 is the limited MVP pilot candidate; R1.1, R2 and R3 are future release concepts.
 
-Below are acceptance criteria for key user stories across the major epics of the Patient Flow Management System.
+## Purpose and Conventions
 
-## Epic 1: Digital Check‑In & Intake
+These criteria show **how a team could verify proposed stories**, not proof that tests were run. Each item is linked to a unique story ID in [user-stories.md](user-stories.md). A story may need additional rules after discovery, usability testing, clinical review, and technical refinement.
 
-User Story:
-As a patient, I want to check in digitally so that I don’t have to wait in line at the front desk.
+- **Behavior:** Observable outcomes rather than prescribed implementation.
+- **Negative paths:** Invalid inputs and failed updates must not corrupt patient status.
+- **Access:** Views and changes are restricted to authorized roles.
+- **Clinical safety:** Workflow status is not an autonomous medical triage decision.
+- **Performance:** Specific refresh or latency thresholds would be agreed after feasibility assessment, not invented here.
 
-**Acceptance Criteria**
+## R1 MVP: Core Acceptance Criteria
 
-- Patient can initiate check‑in via mobile, kiosk, or QR code.
+### PFM-01 — Check in digitally
 
-- System verifies identity using name + DOB or phone number.
+**Story:** As a patient, I want to check in digitally so that I can avoid waiting in a front-desk line.
 
-- Successful check‑in updates patient status to “Checked In.”
+**Acceptance criteria**
 
-- Front desk dashboard displays the new check‑in within 5 seconds.
+- Given an eligible appointment and correct verification details, when the patient submits check-in, then a confirmation and checked-in status appear.
+- An unsuccessful submission does not change any visit record.
 
-- Errors (e.g., unmatched identity) show clear, actionable messages.
+### PFM-02 — Match my check-in to the correct appointment
 
-User Story:
-As a front desk staff, I want to receive alerts for incomplete forms so that I can follow up quickly.
+**Story:** As a patient, I want to match my check-in to the correct appointment so that I can keep my visit status accurate.
 
-**Acceptance Criteria**
+**Acceptance criteria**
 
-- System flags incomplete or missing intake forms.
+- A check-in is associated with exactly one eligible appointment after verification.
+- Unmatched or ambiguous appointments show a safe assistance path without revealing other patients.
 
-- Front desk dashboard displays a visible “Incomplete Forms” indicator.
+### PFM-03 — See completed check-ins
 
-- Staff receives a notification within 5 seconds of detection.
+**Story:** As a front-desk staff, I want to see completed check-ins so that I can prepare the next step.
 
-- Patient cannot proceed to triage until required fields are complete.
+**Acceptance criteria**
 
-- Staff can resend form links to the patient.
+- Authorized front-desk staff can see a successful check-in and its timestamp.
+- The view does not show patients from unauthorized clinics or assignments.
 
-## Epic 2: Real‑Time Patient Status Tracking
+### PFM-04 — Assist patients who cannot check in digitally
 
-User Story:
-As a patient, I want to see where I am in the visit process so that I know what to expect next.
+**Story:** As a front-desk staff, I want to assist patients who cannot check in digitally so that I can avoid making digital access a barrier to care.
 
-**Acceptance Criteria**
+**Acceptance criteria**
 
-- Patient view shows current stage (e.g., Check‑In, Triage, Provider).
+- Staff can complete an approved assisted check-in when digital check-in fails.
+- The system records that the check-in was assisted without exposing unnecessary details.
 
-- Each stage displays a timestamp.
+### PFM-05 — See my current visit stage
 
-- Next step is clearly labeled.
+**Story:** As a patient, I want to see my current visit stage so that I can know what happens next.
 
-- Estimated wait time is visible and updates automatically.
+**Acceptance criteria**
 
-- Delays trigger a notification to the patient.
+- A patient can see the current visit stage and the next expected step.
+- If stage information is unavailable, the screen gives a clear status message rather than a fabricated estimate.
 
-User Story:
-As a nurse, I want to see which patients are ready for triage so that I can prioritize efficiently.
+### PFM-06 — See patients ready for triage
 
-**Acceptance Criteria**
+**Story:** As a nurse, I want to see patients ready for triage so that I can organize the next handoff.
 
-- Nurse dashboard lists all patients with “Ready for Triage” status.
+**Acceptance criteria**
 
-- Patients are sorted by check‑in time or urgency.
+- Authorized nursing staff see only visits marked ready for triage.
+- A visit removed from triage readiness no longer appears as ready after the update is processed.
 
-- Dashboard refreshes automatically every 5 seconds.
+### PFM-07 — See timestamps for key visit stages
 
-- Nurse can mark triage as “In Progress” or “Complete.”
+**Story:** As a front-desk staff, I want to see timestamps for key visit stages so that I can identify delays or missing updates.
 
-- Status changes update across all staff dashboards instantly.
+**Acceptance criteria**
 
-## Epic 3: Smart Triage & Rooming
+- Each valid status change records an event time and actor or source.
+- Missing or inconsistent timestamps are flagged for investigation rather than used silently.
 
-User Story:
-As a nurse, I want alerts when rooms become available so that I can room patients faster.
+### PFM-08 — Limit staff access by role
 
-**Acceptance Criteria**
+**Story:** As a clinic manager, I want to limit staff access by role so that I can protect sensitive visit information.
 
-- System detects room availability based on provider status.
+**Acceptance criteria**
 
-- Nurse receives an alert within 3 seconds of room becoming free.
+- Staff can access only permitted functions and minimum necessary patient data.
+- An unauthorized direct-link or API request is denied and recorded as appropriate.
 
-- Alert includes room number and provider assignment.
+### PFM-09 — Update triage progress
 
-- Nurse can assign a patient to the room directly from the alert.
+**Story:** As a nurse, I want to update triage progress so that I can keep the care team informed.
 
-- Room status updates to “Occupied” once patient is assigned.
+**Acceptance criteria**
 
-## Epic 4: Provider Workflow Optimization
+- Authorized nursing staff can move triage through approved states.
+- Invalid transitions are rejected with a clear message and no partial state change.
 
-User Story:
-As a provider, I want a dashboard of ready‑to‑see patients so that I can plan my workflow.
+### PFM-10 — View assigned patients ready for consultation
 
-**Acceptance Criteria**
+**Story:** As a provider, I want to view assigned patients ready for consultation so that I can plan my next visit.
 
-- Provider dashboard lists all patients with “Ready for Provider” status.
+**Acceptance criteria**
 
-- Each patient card shows intake summary, vitals, and reason for visit.
+- The provider-ready list shows only patients assigned to that provider and ready for consultation.
+- A patient not ready or not assigned is excluded from the list.
 
-- Provider can mark visit as “In Progress” or “Complete.”
+### PFM-11 — Update visit status
 
-- Dashboard updates in real time across all staff roles.
+**Story:** As a provider, I want to update visit status so that I can help staff coordinate the next step.
 
-- Provider receives alerts for urgent or priority cases.
+**Acceptance criteria**
 
-## Epic 5: Lab & Diagnostic Coordination
+- Authorized providers can mark a visit in progress or complete.
+- Changes update the shared workflow and create a timestamped event.
 
-User Story:
-As a lab technician, I want to see pending lab orders so that I can manage my workload.
+### PFM-12 — Correct an incorrect visit status with an audit record
 
-**Acceptance Criteria**
+**Story:** As a authorized staff member, I want to correct an incorrect visit status with an audit record so that I can resolve mistakes safely.
 
-- Lab dashboard displays all pending lab orders.
+**Acceptance criteria**
 
-- Each order includes patient name, provider, and test type.
+- Authorized staff can correct an erroneous status using an approved correction flow.
+- The original event and correction are retained in an audit trail; unauthorized correction is blocked.
 
-- Technician can mark orders as “In Progress” or “Complete.”
+### PFM-19 — See approved clinical escalation guidance
 
-- Providers receive notifications when results are ready.
+**Story:** As a nurse, I want to see approved clinical escalation guidance so that I can know when to contact trained clinical staff.
 
-- Completed labs automatically update patient status.
+**Acceptance criteria**
 
-## Epic 6: Billing & Checkout
+- The staff interface provides an approved escalation route for urgent concerns.
+- The system does not independently classify medical urgency or override clinical protocols.
 
-User Story:
-As a patient, I want to see a billing summary so that I understand my charges.
+### PFM-41 — Review access and status-change audit events
 
-**Acceptance Criteria**
+**Story:** As a administrator, I want to review access and status-change audit events so that I can investigate workflow issues.
 
-- Billing summary displays itemized charges.
+**Acceptance criteria**
 
-- Insurance coverage and patient responsibility are clearly shown.
+- Authorized reviewers can inspect access and status-change audit events.
+- Audit views are permission-restricted and events cannot be silently altered by ordinary users.
 
-- Patient can pay digitally or choose in‑clinic payment.
+## Representative Future-Release Acceptance Criteria
 
-- Checkout cannot complete until payment method is selected.
+The examples below are intentionally selective; the full backlog is not assumed ready for development.
 
-- Patient receives a digital receipt after checkout.
+### PFM-13 — Complete required intake forms before my visit (R1.1)
 
-## Epic 7: Patient Communication & Notifications
+- Eligible patients can submit required intake fields and see completion confirmation.
+- Missing required fields show accessible validation feedback.
 
-User Story:
-As a patient, I want wait‑time notifications so that I know how long I’ll be waiting.
+### PFM-17 — See room availability (R1.1)
 
-**Acceptance Criteria**
+- Authorized staff see room availability according to approved workflow updates.
+- Unavailable or stale room status is clearly identified rather than treated as free.
 
-- System calculates estimated wait time based on queue and provider availability.
+### PFM-23 — See authorized pending orders (R2)
 
-- Patient receives notifications for changes greater than 5 minutes.
+- Authorized lab staff can see pending orders assigned to their workflow.
+- Unauthorized users cannot view order details.
 
-- Notifications include reason for delay (e.g., “Provider finishing previous visit”).
+### PFM-27 — Review a clear checkout summary (R2)
 
-- Patient can view updated wait time in their dashboard.
+- The patient can view an approved checkout summary with clear next steps.
+- Unavailable billing information is labeled as unavailable, not invented.
 
-- Staff can manually trigger a delay notification if needed.
+### PFM-30 — Schedule a recommended follow-up visit (R2)
 
-## Epic 8: Operational Analytics & Reporting
+- Only available follow-up slots can be selected and confirmed.
+- A slot taken before confirmation triggers a clear retry or alternate-selection message.
 
-User Story:
-As a clinic manager, I want wait‑time analytics so that I can identify problem areas.
+### PFM-36 — See median wait times by visit stage (R3)
 
-**Acceptance Criteria**
+- Authorized managers can view wait-time measures with documented definitions.
+- Missing or invalid timestamp records are excluded or flagged consistently in reporting.
 
-- Dashboard displays average wait times for each stage.
+## Definition of Done vs. Acceptance Criteria
 
-- Data can be filtered by date, provider, or visit type.
+Acceptance criteria are **story-specific**. The Scrum Team's Definition of Done applies to the Increment more broadly, including agreed testing, integration, security, accessibility, and quality standards. Completing a Sprint does **not** automatically authorize a live pilot. See the [Delivery Plan](delivery.md) and [Release Plan](../../Sprint%20Plan/Release%20Plan.md) for separate release gates.
 
-- Bottlenecks are highlighted visually.
+## Traceability and Review
 
-- Reports can be exported for analysis.
+- Each acceptance section references a story ID from [User Stories](user-stories.md).
+- R1 criteria focus on check-in, status visibility, triage, provider handoff, and cross-cutting safety/access needs.
+- R1.1, R2, and R3 examples are **future candidates**, not MVP commitments.
+- During refinement, the team would add boundary values, accessibility expectations, test data, and specific service-level requirements where evidence supports them.
 
-- Metrics refresh every 15 minutes.
+## Related Documents
 
-## Epic 9: Admin & Configuration
-
-User Story:
-As a clinic manager, I want to manage role‑based access so that staff only see relevant information.
-
-**Acceptance Criteria**
-
-- Admin panel allows assigning roles (Front Desk, Nurse, Provider, Manager).
-
-- Each role has predefined permissions.
-
-- Changes take effect immediately after saving.
-
-- Unauthorized users cannot access restricted dashboards.
-
-- Audit logs track permission changes.
+- [Backlog](backlog.md)
+- [User Stories](user-stories.md)
+- [Sprint Plan](sprint-plan.md)
+- [Wireframes](wireframes.md)

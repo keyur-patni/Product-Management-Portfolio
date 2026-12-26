@@ -1,134 +1,98 @@
-# User Stories 👥
+# User Stories | Patient Flow Management System
 
-User stories are organized by epic to reflect the natural workflow of a healthcare clinic. Each story follows the standard format:
-As a \<user\>, I want \<goal\> so that \<benefit\>.
+> **Portfolio case study:** KP Clinic is fictional. These are proposed requirements for discussion, not features implemented or validated in a live clinic. R1 is the limited MVP pilot candidate; R1.1, R2 and R3 are future release concepts.
 
-## Epic 1: Digital Check‑In & Intake
+## How to Read This Backlog
 
-- As a **patient**, I want to check in digitally so that I don’t have to wait in line at the front desk.
+Each story has a stable **PFM-XX** ID, an epic, and a proposed release. These are product requirements, not technical tasks. Stories are candidates for refinement; the Scrum Team would estimate and select work based on capacity. The twelve MVP planning IDs **PFM-01 through PFM-12** match the revised sprint plan. Other MVP enablers such as clinical escalation and auditability are explicitly included in this full backlog.
 
-- As a **patient**, I want to verify my identity so that the clinic can confirm my appointment.
+**Story format:** As a [user], I want [goal] so that [benefit].
 
-- As a **patient**, I want to complete intake forms online so that I don’t repeat information during the visit.
+## E01: Digital Check-In & Intake
 
-- As a **front desk staff**, I want to see who has checked in so that I can prepare their chart.
+- **PFM-01 | R1:** As a **patient**, I want to check in digitally so that I can avoid waiting in a front-desk line.
+- **PFM-02 | R1:** As a **patient**, I want to match my check-in to the correct appointment so that I can keep my visit status accurate.
+- **PFM-03 | R1:** As a **front-desk staff**, I want to see completed check-ins so that I can prepare the next step.
+- **PFM-04 | R1:** As a **front-desk staff**, I want to assist patients who cannot check in digitally so that I can avoid making digital access a barrier to care.
+- **PFM-13 | R1.1:** As a **patient**, I want to complete required intake forms before my visit so that I can avoid repeating information at the clinic.
+- **PFM-14 | R1.1:** As a **front-desk staff**, I want to see which required intake forms are incomplete so that I can help patients finish them.
 
-- As a **front desk staff**, I want to receive alerts for incomplete forms so that I can follow up quickly.
+## E02: Real-Time Patient Status Tracking
 
-- As a **clinic manager**, I want to track check‑in volume so that I can plan staffing for peak hours.
+- **PFM-05 | R1:** As a **patient**, I want to see my current visit stage so that I can know what happens next.
+- **PFM-07 | R1:** As a **front-desk staff**, I want to see timestamps for key visit stages so that I can identify delays or missing updates.
+- **PFM-15 | R1:** As a **front-desk staff**, I want to see a shared view of current patient statuses so that I can answer workflow questions accurately.
+- **PFM-16 | R1:** As a **nurse**, I want to see an error when a status update fails so that I can avoid acting on incorrect information.
 
-## Epic 2: Real‑Time Patient Status Tracking
+## E03: Smart Triage & Rooming
 
-- As a **patient**, I want to see where I am in the visit process so that I know what to expect next.
+- **PFM-06 | R1:** As a **nurse**, I want to see patients ready for triage so that I can organize the next handoff.
+- **PFM-09 | R1:** As a **nurse**, I want to update triage progress so that I can keep the care team informed.
+- **PFM-17 | R1.1:** As a **nurse**, I want to see room availability so that I can coordinate patient rooming.
+- **PFM-18 | R1.1:** As a **front-desk staff**, I want to flag an unscheduled arrival for staff assessment so that I can ensure walk-ins follow the clinic process.
+- **PFM-19 | R1:** As a **nurse**, I want to see approved clinical escalation guidance so that I can know when to contact trained clinical staff.
 
-- As a **patient**, I want real‑time updates so that I feel informed during delays.
+## E04: Provider Workflow Optimization
 
-- As a **nurse**, I want to see which patients are ready for triage so that I can prioritize efficiently.
+- **PFM-10 | R1:** As a **provider**, I want to view assigned patients ready for consultation so that I can plan my next visit.
+- **PFM-11 | R1:** As a **provider**, I want to update visit status so that I can help staff coordinate the next step.
+- **PFM-12 | R1:** As a **authorized staff member**, I want to correct an incorrect visit status with an audit record so that I can resolve mistakes safely.
+- **PFM-20 | R1.1:** As a **provider**, I want to view the relevant intake and triage summary so that I can prepare for a consultation.
+- **PFM-21 | R1.1:** As a **nurse**, I want to see when the provider completes a visit so that I can coordinate the next rooming step.
 
-- As a **provider**, I want to know when a patient is ready so that I can move between visits without waiting.
+## E05: Lab & Diagnostic Coordination
 
-- As a **clinic manager**, I want visibility into bottlenecks so that I can address issues quickly.
+- **PFM-22 | R2:** As a **provider**, I want to place a lab workflow request through an approved process so that I can communicate required tests clearly.
+- **PFM-23 | R2:** As a **lab technician**, I want to see authorized pending orders so that I can manage my work queue.
+- **PFM-24 | R2:** As a **lab technician**, I want to update the status of an order so that I can keep authorized staff informed.
+- **PFM-25 | R2:** As a **provider**, I want to see when an authorized result becomes available so that I can plan the next care step.
+- **PFM-26 | R2:** As a **clinic manager**, I want to review lab workflow turnaround so that I can identify operational bottlenecks.
 
-- As a **front desk staff**, I want to see patient timestamps so that I can monitor delays.
+## E06: Billing & Checkout
 
-## Epic 3: Smart Triage & Rooming
+- **PFM-27 | R2:** As a **patient**, I want to review a clear checkout summary so that I can understand the administrative next steps.
+- **PFM-28 | R2:** As a **billing specialist**, I want to review a charge before finalizing it so that I can resolve discrepancies.
+- **PFM-29 | R2:** As a **patient**, I want to see available approved payment options so that I can choose how to complete checkout.
+- **PFM-30 | R2:** As a **patient**, I want to schedule a recommended follow-up visit so that I can continue my care plan.
+- **PFM-31 | R2:** As a **front-desk staff**, I want to confirm a follow-up appointment so that I can help the patient leave with a clear next step.
 
-- As a **nurse**, I want to view the triage queue so that I can manage patient flow.
+## E07: Patient Communication & Notifications
 
-- As a **nurse**, I want to record vitals digitally so that providers have accurate information.
+- **PFM-32 | R1.1:** As a **patient**, I want to receive an appropriate update when my visit stage changes so that I can know what happens next.
+- **PFM-33 | R1.1:** As a **patient**, I want to choose my communication preferences so that I can control how I receive updates.
+- **PFM-34 | R1.1:** As a **front-desk staff**, I want to send an approved non-sensitive visit instruction so that I can reduce confusion about the next step.
+- **PFM-35 | R2:** As a **patient**, I want to receive a follow-up confirmation so that I can remember my appointment details.
 
-- As a **nurse**, I want alerts when rooms become available so that I can room patients faster.
+## E08: Operational Analytics & Reporting
 
-- As a **provider**, I want complete triage information so that I can begin the visit immediately.
+- **PFM-36 | R3:** As a **clinic manager**, I want to see median wait times by visit stage so that I can identify bottlenecks.
+- **PFM-37 | R3:** As a **clinic manager**, I want to filter operational metrics by date and visit type so that I can compare patterns fairly.
+- **PFM-38 | R3:** As a **clinic manager**, I want to review patient throughput trends so that I can support staffing decisions.
+- **PFM-39 | R3:** As a **clinic manager**, I want to export a privacy-appropriate summary so that I can share operational findings.
+- **PFM-40 | R3:** As a **clinic manager**, I want to evaluate the accuracy of proposed wait-time estimates so that I can decide whether predictions are ready for use.
 
-- As a **clinic manager**, I want to track triage duration so that I can identify inefficiencies.
+## E09: Admin & Configuration
 
-- As a **front desk staff**, I want to mark walk‑ins so that they can be triaged appropriately.
+- **PFM-08 | R1:** As a **clinic manager**, I want to limit staff access by role so that I can protect sensitive visit information.
+- **PFM-41 | R1:** As a **administrator**, I want to review access and status-change audit events so that I can investigate workflow issues.
+- **PFM-42 | R3:** As a **clinic manager**, I want to configure clinic operating hours so that I can reflect actual service availability.
+- **PFM-43 | R3:** As a **clinic manager**, I want to maintain provider schedule settings so that I can support planning.
+- **PFM-44 | R3:** As a **administrator**, I want to configure approved intake forms so that I can meet different visit needs.
+- **PFM-45 | R3:** As a **administrator**, I want to manage clinic-level settings so that I can support different operating workflows.
 
-## Epic 4: Provider Workflow Optimization
+## Story Quality and Traceability
 
-- As a **provider**, I want a dashboard of ready‑to‑see patients so that I can plan my workflow.
+- **Independent and valuable:** Each story describes a user outcome; technical enablers may be managed separately where needed.
+- **Negotiable:** Detailed interaction and implementation are refined with design, engineering, and clinic stakeholders.
+- **Estimable and small:** Split work that cannot reasonably be delivered within one Sprint.
+- **Testable:** Attach clear acceptance criteria, including errors, access boundaries, and relevant edge cases.
+- **Safe:** Clinical priority decisions are not delegated to software without formal validation and authorization.
 
-- As a **provider**, I want a summary of intake and vitals so that I can start the visit efficiently.
+The [Acceptance Criteria](acceptance-criteria.md) document provides detailed checks for the MVP planning stories and representative future-release examples. The [Sprint Plan](sprint-plan.md) assigns **PFM-01 to PFM-12** to the first three illustrative Sprints; Sprint 4 focuses on quality and pilot readiness. Additional MVP items (PFM-19 and PFM-41) are cross-cutting requirements to refine and schedule before any pilot.
 
-- As a **provider**, I want to update visit status so that staff know when I’m finished.
+## Related Documents
 
-- As a **nurse**, I want to know when a provider has completed a visit so that I can prepare the next patient.
-
-- As a **clinic manager**, I want to track provider idle time so that I can optimize scheduling.
-
-- As a **provider**, I want alerts for urgent cases so that I can prioritize care.
-
-## Epic 5: Lab & Diagnostic Coordination
-
-- As a **provider**, I want to order labs digitally so that the lab team receives clear instructions.
-
-- As a **lab technician**, I want to see pending lab orders so that I can manage my workload.
-
-- As a **lab technician**, I want to update lab status so that providers know when results are ready.
-
-- As a **provider**, I want alerts when lab results are complete so that I can continue the visit.
-
-- As a **patient**, I want to know when lab work is required so that I understand the next step.
-
-- As a **clinic manager**, I want to track lab turnaround time so that I can improve efficiency.
-
-## Epic 6: Billing & Checkout
-
-- As a **patient**, I want to see a billing summary so that I understand my charges.
-
-- As a **patient**, I want digital payment options so that I can check out quickly.
-
-- As a **billing specialist**, I want to verify insurance coverage so that I can process claims accurately.
-
-- As a **front desk staff**, I want to schedule follow‑ups during checkout so that patients don’t forget.
-
-- As a **clinic manager**, I want to track checkout duration so that I can reduce bottlenecks.
-
-- As a **patient**, I want to receive post‑visit instructions so that I know how to manage my care.
-
-## Epic 7: Patient Communication & Notifications
-
-- As a **patient**, I want wait‑time notifications so that I know how long I’ll be waiting.
-
-- As a **patient**, I want alerts for stage transitions so that I know when I’m moving to the next step.
-
-- As a **patient**, I want delay notifications so that I’m not left wondering what’s happening.
-
-- As a **front desk staff**, I want to send messages to patients so that I can clarify instructions.
-
-- As a **clinic manager**, I want to track communication effectiveness so that I can improve patient satisfaction.
-
-- As a **provider**, I want to notify staff when I’m ready for the next patient so that the flow continues smoothly.
-
-## Epic 8: Operational Analytics & Reporting
-
-- As a **clinic manager**, I want wait‑time analytics so that I can identify problem areas.
-
-- As a **clinic manager**, I want throughput reports so that I can measure daily performance.
-
-- As a **clinic manager**, I want room utilization metrics so that I can optimize scheduling.
-
-- As a **provider**, I want insights into visit durations so that I can improve efficiency.
-
-- As a **front desk staff**, I want to see peak‑hour trends so that I can prepare for busy times.
-
-- As a **clinic manager**, I want predictive wait‑time modeling so that I can plan staffing.
-
-## Epic 9: Admin & Configuration
-
-- As a **clinic manager**, I want to manage role-based access so that staff only see the information relevant to their role.
-
-- As a **clinic manager**, I want to configure clinic hours so that scheduling and patient flow align with our operating times.
-
-- As a **clinic manager**, I want to set provider schedules so that the system can accurately reflect availability.
-
-- As a **clinic manager**, I want to customize triage rules so that urgent cases are prioritized appropriately.
-
-- As a **clinic manager**, I want to create and edit intake forms so that we can collect the right information for different visit types.
-
-- As an **admin**, I want to manage system settings so that the platform can be tailored to each clinic’s needs.
-
-- As an **admin**, I want to enable or disable features so that the system can scale with the clinic’s maturity.
-
-- As a **clinic manager**, I want to configure notification preferences so that patients and staff receive the right level of communication.
+- [Product Backlog](backlog.md)
+- [Acceptance Criteria](acceptance-criteria.md)
+- [Sprint Plan](sprint-plan.md)
+- [Wireframes](wireframes.md)
