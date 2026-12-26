@@ -1,53 +1,82 @@
-# Product Strategy 🔄
+# Product Strategy | Patient Flow Management System
 
-The strategy for the Patient Flow Management System is built around one core idea: give clinics a clear, real‑time picture of where every patient is in their visit and what needs to happen next. Everything else — reduced wait times, smoother handoffs, better staff coordination — flows from that foundation.
+> **Strategy:** This is a proposed product direction for a fictional healthcare clinic. User needs, feasibility, and expected benefits are hypotheses to validate, not findings from completed research or deployment.
 
-To get there, the product focuses on three strategic pillars: simplifying the patient journey, improving staff coordination, and enabling data‑driven decisions. Each pillar supports the needs of patients, front desk staff, nurses, providers, and clinic managers.
+## Strategic Focus
 
-1. Streamline the Patient Journey
+The product should help clinic teams answer two practical questions: **Where is the patient in the visit?** and **What needs to happen next?** The first release focuses on making those answers dependable from check-in through provider handoff.
 
-   Patients often feel lost during a clinic visit. They don’t know how long they’ll wait, what step comes next, or why delays happen. The strategy is to make the visit feel predictable and transparent.
+The strategy is to start small, validate the workflow with clinic staff, and expand only when the core experience is reliable and the evidence supports additional investment.
 
-**How we do it**
+## 1. Make the Patient Journey Easier to Follow
 
-- A guided digital check‑in experience
+**User problem:** Patients may not know whether check-in worked or what step comes next.
 
-- Real‑time updates during the visit
+**Proposed approach**
 
-- Clear transitions between each stage
+- Provide straightforward digital check-in and confirmation.
+- Show an understandable current visit stage.
+- Offer an accessible, staff-assisted alternative.
 
-- Reduced paperwork and repeated questions
+**MVP outcome to test:** Patients can complete or receive help with check-in and understand their next step.
 
-This creates a smoother, more patient‑centered flow.
+## 2. Improve Staff Handoffs Without Adding Work
 
-2. Improve Staff Coordination
+**User problem:** Front-desk, nursing, and provider teams may rely on repeated status checks and informal updates.
 
-   Clinics rely on constant communication between front desk staff, nurses, and providers. When that communication breaks down, delays multiply. The strategy is to give staff a shared, real‑time view of patient status so they can work together more efficiently.
+**Proposed approach**
 
-**How we do it**
+- Give authorized roles a consistent view of visit status.
+- Record essential timestamps and valid transitions.
+- Support triage and provider-ready worklists.
+- Make errors visible and correctable through an approved process.
 
-- Role‑specific dashboards
+**MVP outcome to test:** Staff can coordinate check-in-to-provider handoffs reliably with fewer avoidable interruptions.
 
-- Automated handoff signals
+## 3. Build Trust Through Privacy, Safety, and Accessibility
 
-- Alerts when patients are ready for the next step
+**Constraint:** Clinic workflows involve sensitive patient information and clinical decisions. Convenience cannot override safe operations.
 
-- Clear visibility into room availability and bottlenecks
+**Proposed approach**
 
-This reduces back‑and‑forth interruptions and keeps the clinic moving.
+- Include minimum role-based access and auditability from the start.
+- Use synthetic data for portfolio demonstrations and early technical validation.
+- Preserve approved manual escalation and fallback processes.
+- Review accessibility, privacy, and clinical workflow readiness before any pilot.
 
-3. Enable Predictive, Data‑Driven Operations
+**MVP outcome to test:** The core workflow meets agreed quality and release-readiness standards.
 
-   Clinic managers need reliable data to understand throughput, staffing needs, and bottlenecks. The strategy is to turn patient flow into measurable insights that help clinics operate more effectively.
+## 4. Expand Only After Learning
 
-**How we do it**
+Once the first handoff journey has been validated, the roadmap can grow in stages:
 
-- Real‑time operational metrics
+| Release    | Strategic Theme                          | Candidate Capabilities                                            |
+| ---------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| **R1 MVP** | Reliable patient flow foundation         | Check-in, status, triage, provider handoff, essential safeguards  |
+| **R1.1**   | Reduce administrative friction           | Digital intake, room availability, consent-aware updates          |
+| **R2**     | Support the wider visit                  | Lab workflow status, checkout summary, follow-up scheduling       |
+| **R3**     | Improve operations with trustworthy data | Analytics, configuration, carefully validated wait-time estimates |
 
-- Predictive wait‑time algorithms
+Predictive features and advanced integrations are deliberately deferred. They depend on reliable workflow data, technical feasibility, and appropriate approvals.
 
-- Insights into peak hours and delays
+## Prioritization and Trade-offs
 
-- Data to support staffing and scheduling decisions
+The team would consider user value, operational risk, privacy, dependencies, effort, and learning opportunities when ordering work. Frameworks such as MoSCoW and RICE can structure discussions, but a high numerical score would not override mandatory safety or access requirements.
 
-This helps clinics make smarter, more confident operational choices.
+**Deliberate MVP exclusions:** Lab integration, payment processing, follow-up scheduling, autonomous medical triage, and advanced prediction. These add complexity without being necessary to validate the first reliable patient-flow journey.
+
+## What Would Make Us Change Direction?
+
+- Patients cannot complete check-in or find the next step without staff intervention.
+- Staff must maintain duplicate manual records because status information is unreliable.
+- Access-control or clinical workflow concerns prevent safe pilot use.
+- The clinic's actual bottleneck differs from our initial assumption.
+- Engineering estimates show the MVP cannot be delivered responsibly within the proposed window.
+
+In those cases, we would revise the backlog, narrow the pilot, or revisit the problem rather than defend the original plan at all costs.
+
+## How We Would Measure Success
+
+Use check-in completion, processing time, handoff accuracy, staff feedback, and quality guardrails. Set targets after a baseline is available, and distinguish observed results from expected benefits.
+
+See [KPIs](kpis.md), [Prioritization](prioritization.md), [Roadmap](roadmap.md), and [Expected Outcomes](results.md).

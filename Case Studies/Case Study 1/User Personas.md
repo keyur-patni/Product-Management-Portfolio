@@ -1,108 +1,105 @@
-# User Personas 👥
+# User Personas | Patient Flow Management System
 
-1. Patient
-   Patients come to the clinic for scheduled appointments, urgent visits, follow‑ups, or lab work. Their biggest frustrations are long wait times, unclear expectations, repeated questions, and not knowing where they are in the process. They want a visit that feels organized, predictable, and respectful of their time.
+> **Provisional personas:** These are role-based profiles created for a conceptual case study. They are not derived from completed interviews or demographic research. Their needs and pain points should be validated with representative clinic users.
 
-**Needs**
+## 1. Patient
 
-- A smooth check‑in experience
-
-- Clear communication about wait times
-
-- Guidance on what happens next
-
-- Reduced paperwork and repeated questions
-
-- A sense of transparency and control
-
-**Pain Points**
-
-- Long, unpredictable waits
-
-- Confusing or repetitive intake steps
-
-- Lack of updates during the visit
-
-2. Front Desk Staff
-   Front desk teams handle scheduling, check‑ins, forms, insurance verification, and patient intake. They often juggle multiple tasks at once and are the first to feel the pressure when the clinic gets busy.
+**Context:** Arrives for a scheduled visit and wants to understand the next step without repeatedly asking staff.
 
 **Needs**
 
-- A simple, fast check‑in workflow
+- Accessible check-in with clear confirmation.
+- Understandable visit-stage information.
+- A way to get staff help if digital check-in fails.
 
-- Real‑time visibility into patient status
+**Potential frustrations**
 
-- Fewer manual steps and repeated data entry
+- Unclear waiting expectations.
+- Re-entering information or correcting a failed check-in.
+- Confusing status messages.
 
-- Clear communication with nurses and providers
+**MVP relevance:** Digital check-in, assisted fallback, and patient status timeline.
 
-**Pain Points**
+## 2. Front-Desk Staff
 
-- Overwhelming peak‑hour traffic
-
-- Manual triage and room assignment
-
-- Constant interruptions from staff asking for patient status
-
-3. Nurse / Medical Assistant
-   Nurses and MAs manage triage, vitals, rooming, handoffs, and coordination between providers. They rely heavily on timing and communication to keep the clinic moving.
+**Context:** Manages arrivals, appointment questions, and handoffs while helping patients in person.
 
 **Needs**
 
-- A clear view of which patients are ready for triage
+- A reliable list of checked-in patients.
+- Clear indication when a check-in is unmatched or incomplete.
+- A safe way to help patients who cannot use self-service.
 
-- Smooth handoffs between front desk and providers
+**Potential frustrations**
 
-- Alerts when rooms open or patients are ready
+- Repeated calls to confirm patient location or status.
+- Duplicate or incorrect arrival records.
+- Interruptions during busy check-in periods.
 
-- Reduced back‑and‑forth communication
+**MVP relevance:** Appointment matching, arrival visibility, and assisted check-in.
 
-**Pain Points**
+## 3. Nurse / Medical Assistant
 
-- Bottlenecks during triage
-
-- Unclear patient readiness
-
-- Inefficient room utilization
-
-4. Provider (Doctor / PA / NP)
-   Providers need to move efficiently between patients while maintaining quality of care. Delays in triage, rooming, or lab results directly impact their productivity.
+**Context:** Coordinates triage and prepares patients for provider consultation.
 
 **Needs**
 
-- Predictable patient flow
+- A current triage-ready worklist.
+- Clear, authorized status updates and timestamps.
+- A reliable manual escalation process for urgent concerns.
 
-- Visibility into who is ready and who is waiting
+**Potential frustrations**
 
-- Fewer delays between visits
+- Stale or incorrect visit statuses.
+- Unclear handoff ownership.
+- Rooming delays or repeated status checks.
 
-- Clear communication from staff
+**MVP relevance:** Triage queue, triage status changes, and safe handoffs. Room availability alerts are a later enhancement.
 
-**Pain Points**
+## 4. Provider
 
-- Idle time between patients
-
-- Missing or incomplete intake information
-
-- Unpredictable visit durations
-
-5. Clinic Manager
-   Clinic managers oversee operations, staffing, throughput, and patient satisfaction. They need reliable data to understand bottlenecks and make informed decisions.
+**Context:** Needs to know which assigned patients are ready while maintaining clinical focus.
 
 **Needs**
 
-- Real‑time operational dashboards
+- A provider-ready list limited to authorized patients.
+- Reliable status updates after triage.
+- A way to correct or escalate workflow errors.
 
-- Insights into wait times, throughput, and bottlenecks
+**Potential frustrations**
 
-- Tools to improve staffing and scheduling
+- Incomplete handoff information.
+- Patients appearing ready when they are not.
+- Time spent seeking updates across roles.
 
-- A consistent patient experience
+**MVP relevance:** Provider-ready dashboard and visit-status coordination. Expanded clinical summaries are planned later.
 
-**Pain Points**
+## 5. Clinic Manager / Administrator
 
-- Limited visibility into daily operations
+**Context:** Oversees clinic operations, staffing, access policies, and process improvement.
 
-- Difficulty identifying root causes of delays
+**Needs**
 
-- Inconsistent patient satisfaction scores
+- Confidence that patient data is appropriately restricted.
+- Visibility into recurring workflow failures and staff feedback.
+- Reliable event data before using reports to make decisions.
+
+**Potential frustrations**
+
+- Inconsistent operational data.
+- Difficulty identifying the cause of handoff problems.
+- Changes that add staff burden rather than reduce it.
+
+**MVP relevance:** Minimum role permissions, auditability, pilot oversight, and readiness decisions. Advanced analytics and configuration come later.
+
+## Additional Stakeholders for Future Releases
+
+- **Lab technicians:** Need authorized order queues and status updates (R2).
+- **Billing specialists:** Need accurate checkout and charge information (R2).
+- **Privacy, security, and clinical reviewers:** Help validate safeguards and release readiness across all phases.
+
+## How These Personas Inform Prioritization
+
+The MVP is built around the first reliable handoff journey for patients, front-desk staff, nurses, and providers. Manager and reviewer needs establish safeguards and validation criteria. Future-release personas help guide the broader backlog without expanding the first release unnecessarily.
+
+See [User Stories](user-stories.md) and [Wireframes](wireframes.md) for proposed role-specific workflows.
