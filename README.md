@@ -124,54 +124,51 @@ Additional capabilities are planned for future releases.
 
 ### From Requirements to User Experience
 
-I created seven low-fidelity wireframes using Figma
-to explore the proposed patient journey and
-supporting clinic workflows.
+I created seven low-fidelity wireframes using Figma to explore the patient journey and supporting clinic workflows.
 
-These designs focus on usability, clear navigation,
-and practical user needs.
+These designs focus on usability, clear navigation, and practical user needs.
+
+---
 
 ### 📱 Patient Experience
 
-**1. Digital Check-In**
+#### 1. Digital Check-In
 
-<img src="./wireframes/check-in.png" width="280"
-alt="Digital Check-In Wireframe">
+<img src="./Wireframes/Checkin%20Page.png" width="280" alt="Digital Check-In Wireframe">
 
-**2. Patient Status Timeline**
+#### 2. Patient Status Timeline
 
-<img src="./wireframes/status-timeline.png" width="280"
-alt="Patient Status Timeline Wireframe">
+<img src="./Wireframes/Visit%20Status%20Page.png" width="280" alt="Patient Status Timeline Wireframe">
 
-**3. Checkout Summary**
+#### 3. Checkout Summary
 
-<img src="./wireframes/checkout-summary.png" width="280"
-alt="Checkout Summary Wireframe">
+<img src="./Wireframes/Checkout%20Summary.png" width="280" alt="Checkout Summary Wireframe">
 
-**4. Follow-Up Scheduling**
+#### 4. Follow-Up Scheduling
 
-<img src="./wireframes/follow-up-scheduling.png" width="280"
-alt="Follow-Up Scheduling Wireframe">
+<img src="./Wireframes/Schedule%20Follow-Up.png" width="280" alt="Follow-Up Scheduling Wireframe">
+
+---
 
 ### 🏥 Clinic Staff Experience
 
-**5. Nurse Triage Dashboard**
+#### 5. Nurse Triage Dashboard
 
-<img src="./wireframes/triage-dashboard.png" width="280"
-alt="Nurse Triage Dashboard Wireframe">
+<img src="./Wireframes/Triage%20Dashboard.png" width="280" alt="Nurse Triage Dashboard Wireframe">
 
-**6. Provider Dashboard**
+#### 6. Provider Dashboard
 
-<img src="./wireframes/provider-dashboard.png" width="280"
-alt="Provider Dashboard Wireframe">
+<img src="./Wireframes/Provider%20Dashboard.png" width="280" alt="Provider Dashboard Wireframe">
 
-**7. Lab Orders & Results**
+#### 7. Lab Orders & Results
 
-<img src="./wireframes/lab-orders-results.png" width="280"
-alt="Lab Orders and Results Wireframe">
+<img src="./Wireframes/Lab%20Orders%20%26%20Results.png" width="280" alt="Lab Orders and Results Wireframe">
 
-**Note:** These wireframes represent both MVP
-functionality and future-release concepts.
+---
+
+**Design Note:** These wireframes represent both MVP functionality and proposed future-release features.
+
+[📂 Explore the Complete Wireframe Documentation](./Case%20Studies/Case%20Study%201/wireframes.md)
 
 ---
 
