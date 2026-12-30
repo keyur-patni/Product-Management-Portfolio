@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/portfolio-banner.png" width="100%" alt="Keyur Patni Product Management Portfolio Banner">
+  <img src="./Assets/portfolio-banner.png" width="100%" alt="Keyur Patni Product Management Portfolio Banner">
 </p>
 
 <div align="center">
